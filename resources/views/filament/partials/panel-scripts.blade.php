@@ -5,6 +5,8 @@
         let wasDarkMode = root.classList.contains('dark');
 
         const startThemeTransition = () => {
+            if (document.querySelector('.nap-staff-login')) return;
+
             root.classList.add('fi-theme-transition');
             window.clearTimeout(themeTransitionTimeout);
             themeTransitionTimeout = window.setTimeout(() => {

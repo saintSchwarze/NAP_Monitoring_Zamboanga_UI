@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Pages\StaffLogin;
 use App\Filament\Widgets\DashboardOverviewWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -29,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(StaffLogin::class)
             ->brandName('NAP Monitoring System')
             ->brandLogo(fn (): HtmlString => new HtmlString(
                 view('filament.partials.brand-lockup', [

@@ -1,13 +1,23 @@
 <div class="nap-staff-login nap-staff-login--entering">
     <header class="nap-staff-login__header">
+        <div class="nap-staff-login__header-inner">
         <a class="nap-staff-login__brand" href="{{ route('landing') }}" aria-label="NAP Monitoring System homepage">
             <img class="nap-staff-login__logo nap-staff-login__logo--light" src="{{ asset('images/parasat-logo-black.png') }}" alt="Parasat HD">
             <img class="nap-staff-login__logo nap-staff-login__logo--dark" src="{{ asset('images/parasat-logo-white.png') }}" alt="">
             <span class="nap-staff-login__divider" aria-hidden="true"></span>
             <span class="nap-staff-login__brand-name">NAP Monitoring System</span>
         </a>
-        <div class="nap-staff-login__header-meta"><span></span> Staff Access</div>
-        <a class="nap-staff-login__home-link" href="{{ route('landing') }}">Back to Homepage <span aria-hidden="true">↗</span></a>
+        <nav class="nap-staff-login__nav" aria-label="Main navigation">
+            <a href="/#overview">Overview</a>
+            <a href="/#workspace">Workspace</a>
+        </nav>
+        <div class="nap-staff-login__theme" role="group" aria-label="Color theme">
+            <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-theme-mode="system" aria-pressed="false">System</button>
+        </div>
+        <a class="nap-staff-login__home-link" href="{{ route('landing') }}">Back to Homepage</a>
+        </div>
     </header>
 
     <main class="nap-staff-login__main">
@@ -46,6 +56,27 @@
     (() => {
         const page = document.querySelector('.nap-staff-login');
         if (page) window.requestAnimationFrame(() => window.requestAnimationFrame(() => page.classList.remove('nap-staff-login--entering')));
+
+        const themeButtons = [...document.querySelectorAll('.nap-staff-login__theme [data-theme-mode]')];
+        const themeKey = 'filament:theme:mode';
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const applyTheme = (mode, persist = false) => {
+            const resolvedMode = mode === 'system' ? (systemTheme.matches ? 'dark' : 'light') : mode;
+            document.documentElement.classList.toggle('dark', resolvedMode === 'dark');
+            document.documentElement.style.colorScheme = resolvedMode;
+            themeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeMode === mode)));
+
+            if (persist) {
+                localStorage.setItem(themeKey, mode);
+                window.dispatchEvent(new CustomEvent('theme-changed', { detail: mode }));
+            }
+        };
+
+        applyTheme(localStorage.getItem(themeKey) || 'system');
+        themeButtons.forEach((button) => button.addEventListener('click', () => applyTheme(button.dataset.themeMode, true)));
+        systemTheme.addEventListener('change', () => {
+            if ((localStorage.getItem(themeKey) || 'system') === 'system') applyTheme('system');
+        });
     })();
 </script>
 @endscript

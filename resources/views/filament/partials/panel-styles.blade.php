@@ -274,7 +274,6 @@
         --login-subtle: #15171a;
     }
 
-    .nap-staff-login__header,
     .nap-staff-login__footer {
         display: flex;
         width: min(1320px, 100%);
@@ -285,15 +284,38 @@
         padding: 1.15rem 2rem;
     }
 
-    .nap-staff-login__header { min-height: 5rem; border-bottom: 1px solid var(--login-line); }
-    .nap-staff-login__brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; }
-    .nap-staff-login__logo { display: block; width: auto; height: 3rem; max-width: 10rem; object-fit: contain; }
+    .nap-staff-login__header {
+        position: relative;
+        z-index: 30;
+        width: 100%;
+        border-bottom: 1px solid color-mix(in srgb, var(--login-line) 65%, transparent);
+        background: color-mix(in srgb, var(--login-panel) 80%, transparent);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 1px 14px rgb(0 0 0 / 4%);
+        transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .dark .nap-staff-login__header {
+        border-bottom-color: rgb(113 113 122 / 10%);
+        background: color-mix(in srgb, #18181b 8%, #09090b);
+        box-shadow: 0 1px 12px rgb(0 0 0 / 8%);
+    }
+
+    .nap-staff-login__header-inner { display: flex; width: min(1280px, 100%); min-height: 5.25rem; align-items: center; justify-content: space-between; gap: 1.5rem; margin: 0 auto; padding: .65rem 1.5rem; }
+    .nap-staff-login__brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .55rem; color: inherit; text-decoration: none; }
+    .nap-staff-login__logo { display: block; width: auto; height: 3.8rem; max-width: 20rem; object-fit: contain; }
     .nap-staff-login__logo--dark { display: none; }
     .dark .nap-staff-login__logo--light { display: none; }
     .dark .nap-staff-login__logo--dark { display: block; }
-    .nap-staff-login__divider { width: 1px; height: 1.7rem; background: var(--login-line); }
-    .nap-staff-login__brand-name { font-size: .78rem; font-weight: 600; line-height: 1.15; }
-    .nap-staff-login__brand-name small { display: block; margin-top: .2rem; color: var(--login-muted); font-size: .63rem; font-weight: 450; }
+    .nap-staff-login__divider { width: 1px; height: 1.8rem; background: var(--login-line); }
+    .nap-staff-login__brand-name { font-size: .78rem; font-weight: 600; letter-spacing: 0; line-height: 1.1; }
+    .nap-staff-login__brand-name small { display: block; margin-top: .2rem; color: var(--login-muted); font-size: .62rem; font-weight: 400; }
+    .nap-staff-login__nav { display: flex; align-items: center; gap: 1.8rem; margin-left: auto; }
+    .nap-staff-login__nav a { color: var(--login-muted); font-size: .8125rem; font-weight: 500; text-decoration: none; transition: color 140ms ease; }
+    .nap-staff-login__nav a:hover { color: var(--login-accent); }
+    .nap-staff-login__theme { display: flex; align-items: center; gap: .15rem; padding: .2rem; border: 1px solid var(--login-line); border-radius: .6rem; background: var(--login-subtle); }
+    .nap-staff-login__theme button { min-height: 1.85rem; padding: 0 .55rem; border: 0; border-radius: .4rem; background: transparent; color: var(--login-muted); cursor: pointer; font-size: .68rem; font-weight: 550; transition: color 120ms ease, background-color 120ms ease, box-shadow 120ms ease; }
+    .nap-staff-login__theme button[aria-pressed="true"] { background: var(--login-panel); color: var(--login-accent); box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
     .nap-staff-login__header-meta,
     .nap-staff-login__eyebrow,
     .nap-staff-login__panel-kicker,
@@ -302,7 +324,7 @@
     .nap-staff-login__header-meta span,
     .nap-staff-login__eyebrow span,
     .nap-staff-login__status-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgb(16 185 129 / 12%); }
-    .nap-staff-login__home-link { color: var(--login-muted); font-size: .78rem; text-decoration: none; transition: color 140ms ease; }
+    .nap-staff-login__home-link { display: inline-flex; min-height: 2.35rem; align-items: center; justify-content: center; padding: 0 .9rem; border: 1px solid var(--login-line); border-radius: .6rem; color: var(--login-text); font-size: .78rem; font-weight: 600; text-decoration: none; transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease; }
     .nap-staff-login__home-link:hover { color: var(--login-accent); }
 
     .nap-staff-login__main { display: grid; width: min(1320px, 100%); min-height: calc(100svh - 9.5rem); grid-template-columns: minmax(0, 1fr) minmax(390px, .72fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); margin: 0 auto; padding: 2rem; }
@@ -328,7 +350,6 @@
     .nap-staff-login__footer { min-height: 4.5rem; border-top: 1px solid var(--login-line); color: var(--login-muted); font-size: .61rem; }
     .nap-staff-login__footer i { padding: 0 .25rem; font-style: normal; }
 
-    .nap-staff-login__header,
     .nap-staff-login__intro .nap-staff-login__eyebrow,
     .nap-staff-login__intro h1,
     .nap-staff-login__intro > p,
@@ -338,7 +359,6 @@
         transition: opacity 650ms cubic-bezier(.16, 1, .3, 1), transform 650ms cubic-bezier(.16, 1, .3, 1);
     }
 
-    .nap-staff-login--entering .nap-staff-login__header,
     .nap-staff-login--entering .nap-staff-login__intro .nap-staff-login__eyebrow,
     .nap-staff-login--entering .nap-staff-login__intro h1,
     .nap-staff-login--entering .nap-staff-login__intro > p,
@@ -356,19 +376,22 @@
     .nap-staff-login__footer { transition-delay: 440ms; }
 
     @media (max-width: 900px) {
+        .nap-staff-login__header-inner { padding-right: 1.25rem; padding-left: 1.25rem; }
+        .nap-staff-login__nav { display: none; }
         .nap-staff-login__main { min-height: auto; grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
         .nap-staff-login__intro { max-width: 680px; }
         .nap-staff-login__panel { width: min(600px, 100%); }
     }
 
     @media (max-width: 600px) {
-        .nap-staff-login__header, .nap-staff-login__footer { padding-right: 1rem; padding-left: 1rem; }
-        .nap-staff-login__header { gap: .75rem; }
-        .nap-staff-login__logo { height: 2.35rem; max-width: 7rem; }
+        .nap-staff-login__header-inner, .nap-staff-login__footer { padding-right: 1rem; padding-left: 1rem; }
+        .nap-staff-login__header-inner { min-height: 3.8rem; flex-wrap: wrap; gap: .5rem; padding-top: .55rem; padding-bottom: .55rem; }
+        .nap-staff-login__logo { height: 2.3rem; max-width: 7rem; }
+        .nap-staff-login__brand { gap: .45rem; }
         .nap-staff-login__brand-name { font-size: .67rem; }
         .nap-staff-login__brand-name small { font-size: .57rem; }
-        .nap-staff-login__header-meta { display: none; }
-        .nap-staff-login__home-link { margin-left: auto; font-size: .68rem; }
+        .nap-staff-login__theme { order: 3; justify-content: center; width: 100%; margin-top: .1rem; }
+        .nap-staff-login__home-link { order: 2; min-height: 2rem; margin-left: auto; padding: 0 .55rem; font-size: .65rem; }
         .nap-staff-login__main { gap: 2rem; padding: 2rem 1rem; }
         .nap-staff-login__intro h1 { font-size: clamp(3rem, 13vw, 4.25rem); }
         .nap-staff-login__intro > p { font-size: .9rem; }
@@ -380,7 +403,6 @@
 
     @media (prefers-reduced-motion: reduce) {
         .nap-staff-login__home-link { transition: none; }
-        .nap-staff-login--entering .nap-staff-login__header,
         .nap-staff-login--entering .nap-staff-login__intro .nap-staff-login__eyebrow,
         .nap-staff-login--entering .nap-staff-login__intro h1,
         .nap-staff-login--entering .nap-staff-login__intro > p,
