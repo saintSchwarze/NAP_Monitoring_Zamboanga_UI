@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NAP Monitoring System
 
 Laravel 13 application for managing network inventory and subscriber connections. It provides administrator and department-role sign-in, OLT/LCP/NAP and subscriber management, a network map, dashboard summaries, and period-based reports.
@@ -71,3 +72,7 @@ The current project and existing database migration history do not match: the re
 
 - Queue configuration currently defaults to synchronous processing and the application has no queued monitoring jobs. No worker or scheduler setup is currently required by application code.
 - Configure external database backups, error reporting, and uptime monitoring in the deployment environment. Laravel’s `/up` endpoint provides a basic application health check.
+=======
+# NAP_Monitoring_Zamboanga_UI
+UI For NAP Monitoring, Laravel 13 and PHP 8.5 needed
+>>>>>>> 1d4afb90a41fcd91e344d6f1b76548c500511804
